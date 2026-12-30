@@ -289,7 +289,7 @@ show(Math.min(S.length-1,parseInt(location.hash.slice(1))||0));
 }</script>
 <script type="text/plain" id="appen">{
 const {D,IMG,PH}=window.BW;
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],T=D.t,P=D.p,nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],T=D.t,P=D.p,nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
 document.documentElement.lang='en';const other='az';[['#prev','Back'],['#next','Next slide'],['#shr','Share this slide'],['#mus','Turn music on or off'],['#full','Full screen'],['#card','Personal card'],['#share','Share']].forEach(([q,t])=>$(q).setAttribute('aria-label',t));$('#next span').textContent='Next';$('#shr span').textContent='Share';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK='#15123d',BLUE='#2f55d4',MINT='#63d0c0',VIO='#5a3cc0',RED='#cf2f3f',SUN='#ffd23f',PINK='#ff9ec4';
@@ -297,7 +297,7 @@ const INK='#15123d',BLUE='#2f55d4',MINT='#63d0c0',VIO='#5a3cc0',RED='#cf2f3f',SU
 const W={
 p0:['Natavan','Valiyeva','MR machine','135 MRs merged, 313 commits. Number one in the team.',['#ff9ec4','#ff6fa5','#d63d7e','#a92461'],'crown',RED],
 p1:['Ulvi','Bashirov','Review master','263 comments for teammates across 79 MRs. AI Review not included.',['#8fb4ff','#5b8def','#3a63dd','#2443a8'],'lens',BLUE],
-p2:['Arkan','Amiraslanli','Big cleanup','Deleted 46,984 lines. 29,102 of them were BravoClub, in one MR.',['#b9f2e6','#63d0c0','#2fa796','#1c7a6d'],'broom','#176b60'],
+p2:['Arkan','Amiraslanli','Big cleanup','Deleted 46 984 lines. 29 102 of them were BravoClub, in one MR.',['#b9f2e6','#63d0c0','#2fa796','#1c7a6d'],'broom','#176b60'],
 p3:['Kanan','Alizada','Night owl','31 night commits and an 11-day streak.',['#b7a4ff','#8a6df0','#5a3cc0','#3b2391'],'moon',INK],
 p4:['Bakhtiyar','Pirizada','Fix sniper','36% of the commits are fixes. Cabinet is home.',['#ffd98a','#ffb52e','#ee8b12','#b9610a'],'wrench',VIO],
 p5:['Georgy','Solovei','Sharpshooter','Opened 57 MRs, 48 got merged: 84%.',['#ffb3a3','#f7705c','#cf2f3f','#971d2f'],'target','#1f3fa8'],
@@ -350,7 +350,7 @@ quiz(PINK,INK,'Who approved the most in 2026?',[['p1'],['p6'],['p7',1],['p2']].m
 quiz(SUN,INK,'What was the most repeated commit message of 2026?',[{t:'update',v:16},{t:'mise',v:22,ok:1},{t:'fix',v:15},{t:'comment resolved',v:11}],'“mise”, 22 times. All from Kanan A., fixing the test script over two days in February.');
 const MS=[['mise',50,46,1.0],['update',22,22,.72],['fix',79,24,.7],['tests-wip',24,72,.55],['comment resolved',68,76,.48],['updated',50,12,.4],['test',86,54,.36]];
 add(INK,`<div class="in mid"><h2 class="r">Commit poetry of 2026</h2><div class="msgs">${MS.map((m,i)=>`<span class="pop" style="--x:${m[1]}%;--y:${m[2]}%;--s:calc(${m[3]}*clamp(38px,9vw,120px));--d:${.2+i*.15};color:${[SUN,MINT,PINK,'#fff','#8fb4ff',MINT,PINK][i]}"><b>${m[0]}</b></span>`).join('')}</div></div>`);
-add('#176b60',`<div class="lines">${Array.from({length:70},(_,i)=>`<i style="--x:${(i*37)%96}%;--y:${(i*53)%97}%;--w:${6+(i*29)%22}vw;--d:${(i%24)*.06}"></i>`).join('')}</div><div class="in"><h2 class="r">Goodbye, BravoClub</h2><div class="huge r" style="--d:.3;font-size:clamp(76px,17vw,230px)">${cnt(29102,'−')}</div><p class="r" style="--d:.6">The biggest cleanup of 2026: Arkan touched 571 files in one MR and deleted 29,102 lines. Sometimes the best code is deleted code.</p></div>`);
+add('#176b60',`<div class="lines">${Array.from({length:70},(_,i)=>`<i style="--x:${(i*37)%96}%;--y:${(i*53)%97}%;--w:${6+(i*29)%22}vw;--d:${(i%24)*.06}"></i>`).join('')}</div><div class="in"><h2 class="r">Goodbye, BravoClub</h2><div class="huge r" style="--d:.3;font-size:clamp(76px,17vw,230px)">${cnt(29102,'−')}</div><p class="r" style="--d:.6">The biggest cleanup of 2026: Arkan touched 571 files in one MR and deleted 29 102 lines. Sometimes the best code is deleted code.</p></div>`);
 add(INK,`<div class="in"><h2 class="r">Robots joined <span class="nw">code review</span> in 2026</h2><p class="r" style="--d:.15">The first AI Review comment came in August. By year end they had overtaken the humans.</p><div class="split"><div style="--f:${T.kinds.human};--d:.2;background:${SUN}"><b>${nf(T.kinds.human)}</b>human</div><div style="--f:${T.kinds.ai};--d:.6;background:${MINT}"><b>${nf(T.kinds.ai)}</b>AI Review</div><div style="--f:${T.kinds.bot};--d:1;background:${PINK}"><b>${nf(T.kinds.bot)}</b>automated bot comments</div></div><p class="r" style="--d:1.5">AI Review raised 39 “critical” findings. 261 of its comments are “Fixed in” replies.</p></div>`);
 add(RED,`<div class="in mid"><h1 class="pop">The 2026 awards</h1><p class="r" style="--d:.5">10 awards, 3 nominees each. Guess first, then meet the winner.</p></div>`,{mood:3});
 
